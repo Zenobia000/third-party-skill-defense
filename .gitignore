@@ -7,6 +7,13 @@ sandbox/run_*/
 sandbox/incoming/
 sandbox/fake_project/.env
 
+# Third-party Skills under review — keep local, not our IP to redistribute
+.claude/skills_guard/
+incoming/
+
+# Personal allowlist state (template lives in templates/allowlist.md)
+/allowlist.md
+
 # OS / editor
 .DS_Store
 Thumbs.db

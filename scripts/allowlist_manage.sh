@@ -9,13 +9,19 @@
 set -euo pipefail
 
 PROJECT_ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
-ALLOWLIST_FILE="${PROJECT_ROOT}/templates/allowlist.md"
+ALLOWLIST_FILE="${PROJECT_ROOT}/allowlist.md"
+ALLOWLIST_TEMPLATE="${PROJECT_ROOT}/templates/allowlist.md"
 
 ACTION="${1:-list}"
 shift || true
 
 ensure_file() {
-    if [[ ! -f "$ALLOWLIST_FILE" ]]; then
+    if [[ -f "$ALLOWLIST_FILE" ]]; then
+        return 0
+    fi
+    if [[ -f "$ALLOWLIST_TEMPLATE" ]]; then
+        cp "$ALLOWLIST_TEMPLATE" "$ALLOWLIST_FILE"
+    else
         cat > "$ALLOWLIST_FILE" <<'EOF'
 # Personal Skill Allowlist
 
